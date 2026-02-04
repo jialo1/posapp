@@ -1,0 +1,289 @@
+/* ===== Neo POS Keypad — Design raffiné (couleur Neo POS unifiée) ===== */
+:root {
+  --primary: #5A3A93;
+  --primary-hover: #4a2f7a;
+  --primary-glow: rgba(90, 58, 147, 0.25);
+  --bg-page: #eef2f7;
+  --bg-screen: #ffffff;
+  --bg-amount: #f8fafc;
+  --bg-key: #f1f5f9;
+  --bg-key-hover: #e2e8f0;
+  --bg-key-special: #e2e8f0;
+  --bg-key-special-hover: #cbd5e1;
+  --border-key: #e2e8f0;
+  --text-heading: #0f172a;
+  --text-muted: #64748b;
+  --text-key: #1e293b;
+  --shadow-screen: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 10px 20px -5px rgb(0 0 0 / 0.08);
+  --shadow-button: 0 4px 14px var(--primary-glow);
+  --shadow-key: 0 1px 2px rgb(0 0 0 / 0.04);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --screen-size: 480px;
+  --keypad-gap: 12px;
+  --radius-screen: 16px;
+  --radius-key: 10px;
+  --radius-button: 12px;
+}
+
+.dark {
+  --bg-page: #0c0f14;
+  --bg-screen: #151922;
+  --bg-amount: #1e2430;
+  --bg-key: #1e2430;
+  --bg-key-hover: #262d3b;
+  --bg-key-special: #262d3b;
+  --bg-key-special-hover: #2d3548;
+  --border-key: #2d3548;
+  --text-heading: #f1f5f9;
+  --text-muted: #94a3b8;
+  --text-key: #e2e8f0;
+  --shadow-screen: 0 0 0 1px rgb(255 255 255 / 0.06);
+  --shadow-button: none;
+  --shadow-key: 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  background-color: var(--bg-page);
+  color: var(--text-heading);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overscroll-behavior: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* ===== Dark mode toggle ===== */
+.dark-toggle {
+  position: fixed;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 50;
+}
+
+.dark-toggle button {
+  padding: 0.75rem;
+  background: var(--bg-screen);
+  color: var(--text-muted);
+  border: 1px solid var(--border-key);
+  border-radius: var(--radius-key);
+  box-shadow: var(--shadow-screen);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s;
+}
+
+.dark-toggle button:hover {
+  transform: scale(1.05);
+}
+
+.dark-toggle button:active {
+  transform: scale(0.98);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 600, "GRAD" 0, "opsz" 48;
+}
+
+/* ===== Écran principal ===== */
+.screen {
+  position: relative;
+  inline-size: var(--screen-size);
+  block-size: var(--screen-size);
+  max-inline-size: 100vw;
+  max-block-size: 100vmin;
+  background: var(--bg-screen);
+  border-radius: var(--radius-screen);
+  box-shadow: var(--shadow-screen);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+/* ===== Zone montant (Total à payer — style visuel type capture) ===== */
+.screen-header {
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  border-radius: 1rem;
+  margin-block-end: 0.75rem;
+  border: none;
+}
+
+.dark .screen-header {
+  background: #1e2430;
+}
+
+.screen-header .label {
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #64748b;
+  margin-block-end: 0.5rem;
+}
+
+.dark .screen-header .label {
+  color: #94a3b8;
+}
+
+.screen-header .amount-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+.screen-header .amount {
+  font-size: 3.25rem;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #1e293b;
+  margin: 0;
+  line-height: 1;
+}
+
+.dark .screen-header .amount {
+  color: #f1f5f9;
+}
+
+.screen-header .currency {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.dark .screen-header .currency {
+  color: #94a3b8;
+}
+
+/* ===== Clavier ===== */
+.keypad-wrap {
+  flex: 1;
+  padding: 0.5rem 0;
+  display: flex;
+  flex-direction: column;
+  min-block-size: 0;
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: var(--keypad-gap);
+  flex-grow: 1;
+}
+
+.keypad button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-key);
+  color: var(--text-key);
+  border: 1px solid var(--border-key);
+  border-radius: var(--radius-key);
+  font-family: inherit;
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: var(--shadow-key);
+  transition: background-color 0.15s, transform 0.1s, box-shadow 0.15s;
+  touch-action: manipulation;
+}
+
+.keypad button:hover {
+  background: var(--bg-key-hover);
+}
+
+.keypad button:active {
+  transform: scale(0.96);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.08);
+}
+
+.dark .keypad button:active {
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.2);
+}
+
+.keypad button.key-special {
+  background: var(--bg-key-special);
+  color: var(--text-muted);
+}
+
+.keypad button.key-special:hover {
+  background: var(--bg-key-special-hover);
+}
+
+.keypad button.key-special .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+.keypad button.key-0 {
+  font-size: 1.5rem;
+}
+
+/* ===== Bouton Valider ===== */
+.screen-footer {
+  padding: 0.75rem 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-validate {
+  inline-size: 100%;
+  block-size: 3.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: linear-gradient(180deg, var(--primary) 0%, var(--primary-hover) 100%);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-button);
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  cursor: pointer;
+  box-shadow: var(--shadow-button);
+  transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  touch-action: manipulation;
+}
+
+.btn-validate:hover {
+  background: linear-gradient(180deg, #6340a0 0%, var(--primary-hover) 100%);
+  box-shadow: 0 6px 20px var(--primary-glow);
+}
+
+.btn-validate:active {
+  transform: scale(0.98);
+}
+
+.dark .btn-validate {
+  background: var(--primary);
+  box-shadow: none;
+}
+
+.dark .btn-validate:hover {
+  background: var(--primary-hover);
+}

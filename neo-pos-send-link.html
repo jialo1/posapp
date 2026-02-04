@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=480, height=480, viewport-fit=cover, user-scalable=no">
+  <title>Neo POS — Envoyer un lien</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="send-link.css">
+</head>
+<body>
+  <nav class="dark-toggle" aria-label="Mode d’affichage">
+    <button type="button" onclick="toggleDarkMode()" aria-label="Basculer le mode sombre">
+      <span class="material-symbols-outlined">dark_mode</span>
+    </button>
+  </nav>
+
+  <main class="screen" role="main">
+    <header class="send-link-header">
+      <button type="button" class="back-btn" aria-label="Retour">
+        <span class="material-symbols-outlined">arrow_back</span>
+      </button>
+      <h1>Envoyer un lien</h1>
+      <div class="spacer" aria-hidden="true"></div>
+    </header>
+
+    <form id="send-link-form" class="send-link-form" action="#" method="get" aria-label="Formulaire envoi lien de paiement">
+      <div class="field">
+        <label for="amount">Montant</label>
+        <div class="input-wrap">
+          <input type="text" id="amount" name="amount" value="10 000" inputmode="numeric" aria-label="Montant en CFA">
+          <span class="input-suffix">CFA</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="phone">Numéro de téléphone</label>
+        <div class="phone-row">
+          <button type="button" class="country-select" aria-label="Indicatif pays" aria-haspopup="listbox">
+            <span>+221</span>
+            <span class="material-symbols-outlined">expand_more</span>
+          </button>
+          <input type="tel" id="phone" name="phone" class="phone-input" placeholder="77 000 00 00" aria-label="Numéro de téléphone" inputmode="tel">
+        </div>
+      </div>
+    </form>
+
+    <footer class="send-link-footer">
+      <button type="submit" form="send-link-form" class="btn-send">Envoyer</button>
+    </footer>
+  </main>
+
+  <script>
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>

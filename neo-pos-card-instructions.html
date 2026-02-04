@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=480, height=480, viewport-fit=cover, user-scalable=no">
+  <title>Neo POS — Instructions carte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="card-instructions.css">
+</head>
+<body>
+  <button type="button" class="appearance-btn" onclick="toggleDarkMode()" aria-label="Changer l’apparence">
+    <span class="material-symbols-outlined">contrast</span>
+    Apparence
+  </button>
+
+  <main class="screen" role="main">
+    <button type="button" class="back-btn" aria-label="Retour">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+
+    <section class="amount-block" aria-label="Montant à payer">
+      <span class="amount-label">Total à payer</span>
+      <p class="amount-value">
+        <span class="amount-number" id="card-amount">15.500</span>
+        <span class="amount-currency">CFA</span>
+      </p>
+    </section>
+
+    <section class="instruction-block" aria-label="Instructions">
+      <div class="icon-rings">
+        <div class="icon-circle">
+          <span class="material-symbols-outlined" aria-hidden="true">contactless</span>
+        </div>
+      </div>
+      <div class="instruction-text">
+        <p>Insérer ou approcher la carte</p>
+        <div class="card-pill">
+          <span>Cartes Visa et Mastercard acceptées</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>

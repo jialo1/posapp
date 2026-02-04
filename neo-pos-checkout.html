@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=480, height=480, viewport-fit=cover, user-scalable=no">
+  <title>Neo POS — Choix du paiement</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+  <nav class="dark-toggle" aria-label="Mode d’affichage">
+    <button type="button" onclick="toggleDarkMode()" aria-label="Basculer le mode sombre">
+      <span class="material-symbols-outlined">dark_mode</span>
+    </button>
+  </nav>
+
+  <main class="screen" role="main">
+    <!-- 1. Montant — bloc mis en avant -->
+    <section class="amount-block" aria-label="Montant à payer">
+      <span class="amount-label">Total à payer</span>
+      <p class="amount-value">
+        <span class="amount-number" id="checkout-amount">15.500</span>
+        <span class="amount-currency">CFA</span>
+      </p>
+    </section>
+
+    <!-- 2. Carte Bancaire — action principale -->
+    <section class="payment-section payment-section-primary">
+      <button type="button" class="btn-card">
+        <span class="btn-card-icon" aria-hidden="true">
+          <span class="material-symbols-outlined">credit_card</span>
+        </span>
+        <span class="btn-card-label">Carte Bancaire</span>
+        <span class="material-symbols-outlined btn-card-arrow" aria-hidden="true">arrow_forward</span>
+      </button>
+      <div class="card-pill">
+        <span>Cartes Visa et Mastercard acceptées</span>
+      </div>
+    </section>
+
+    <!-- 3. Paiement mobile — section dédiée -->
+    <section class="payment-section payment-section-mobile" aria-label="Paiement mobile">
+      <span class="mobile-label">Mobile money</span>
+      <div class="mobile-options">
+        <button type="button" class="btn-mobile">
+          <span class="btn-mobile-logo">
+            <img src="Wave.png" alt="" width="32" height="32">
+          </span>
+          <span class="btn-mobile-name">Wave</span>
+        </button>
+        <button type="button" class="btn-mobile">
+          <span class="btn-mobile-logo">
+            <img src="orange.png" alt="" width="32" height="32">
+          </span>
+          <span class="btn-mobile-name">Orange</span>
+        </button>
+        <button type="button" class="btn-mobile">
+          <span class="btn-mobile-logo">
+            <img src="yass.png" alt="" width="32" height="32">
+          </span>
+          <span class="btn-mobile-name">Yas Money</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>

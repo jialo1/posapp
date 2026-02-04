@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=480, height=480, viewport-fit=cover, user-scalable=no">
+  <title>Neo POS CFA Keypad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="keypad.css">
+</head>
+<body>
+  <nav class="dark-toggle" aria-label="Mode d’affichage">
+    <button type="button" onclick="toggleDarkMode()" aria-label="Basculer le mode sombre">
+      <span class="material-symbols-outlined">dark_mode</span>
+    </button>
+  </nav>
+
+  <main class="screen" role="main">
+    <header class="screen-header">
+      <span class="label">Total à Payer</span>
+      <div class="amount-wrap">
+        <h1 class="amount" id="display-amount">15.500</h1>
+        <span class="currency">CFA</span>
+      </div>
+    </header>
+
+    <div class="keypad-wrap">
+      <div class="keypad">
+        <button type="button" class="key-num" data-key="1">1</button>
+        <button type="button" class="key-num" data-key="2">2</button>
+        <button type="button" class="key-num" data-key="3">3</button>
+        <button type="button" class="key-num" data-key="4">4</button>
+        <button type="button" class="key-num" data-key="5">5</button>
+        <button type="button" class="key-num" data-key="6">6</button>
+        <button type="button" class="key-num" data-key="7">7</button>
+        <button type="button" class="key-num" data-key="8">8</button>
+        <button type="button" class="key-num" data-key="9">9</button>
+        <button type="button" class="key-special" data-key="backspace" aria-label="Effacer">
+          <span class="material-symbols-outlined">backspace</span>
+        </button>
+        <button type="button" class="key-num key-0" data-key="0">0</button>
+        <button type="button" class="key-special" data-key="." aria-label="Point décimal">.</button>
+      </div>
+    </div>
+
+    <footer class="screen-footer">
+      <button type="button" class="btn-validate">Valider</button>
+    </footer>
+  </main>
+
+  <script>
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>

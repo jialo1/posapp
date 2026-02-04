@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=480, height=480, viewport-fit=cover, user-scalable=no">
+  <title>Neo POS Welcome Screen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+  <nav class="dark-toggle" aria-label="Mode d’affichage">
+    <button type="button" onclick="toggleDarkMode()" aria-label="Basculer le mode sombre">
+      <span class="material-symbols-outlined">dark_mode</span>
+    </button>
+  </nav>
+
+  <main class="screen" role="main">
+    <section class="welcome-content">
+      <div class="logo-wrap">
+        <img src="neologo.svg" alt="Neo POS" width="120" height="48">
+      </div>
+      <h1>Bienvenue sur Neo POS</h1>
+      <p>Le terminal de paiement nouvelle génération tout-en-un</p>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="btn btn-primary">Effectuer un paiement</button>
+      <button type="button" class="btn btn-secondary">
+        <span class="material-symbols-outlined" aria-hidden="true">link</span>
+        Envoyer un lien de paiement
+      </button>
+    </div>
+  </main>
+
+  <script>
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle("dark");
+    }
+  </script>
+</body>
+</html>

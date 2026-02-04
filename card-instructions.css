@@ -1,0 +1,289 @@
+/* ===== Neo POS — Instructions carte (paiement sans contact) ===== */
+:root {
+  --primary: #5A3A93;
+  --primary-hover: #4a2f7a;
+  --primary-subtle: rgba(90, 58, 147, 0.08);
+  --primary-border: rgba(90, 58, 147, 0.15);
+  --bg-page: #eef2f7;
+  --bg-screen: #ffffff;
+  --bg-pill: #f1f5f9;
+  --text-heading: #0f172a;
+  --text-muted: #64748b;
+  --shadow-screen: 0 4px 6px -1px rgb(0 0 0 / 0.08), 0 10px 20px -5px rgb(0 0 0 / 0.08);
+  --font-sans: "Inter", system-ui, sans-serif;
+  --screen-size: 480px;
+  --radius-screen: 16px;
+  --radius-btn: 12px;
+}
+
+.dark {
+  --bg-page: #0c0f14;
+  --bg-screen: #151922;
+  --bg-pill: rgba(255, 255, 255, 0.06);
+  --text-heading: #f1f5f9;
+  --text-muted: #94a3b8;
+  --primary-subtle: rgba(90, 58, 147, 0.2);
+  --primary-border: rgba(90, 58, 147, 0.3);
+  --shadow-screen: 0 0 0 1px rgb(255 255 255 / 0.06);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100vh;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  background-color: var(--bg-page);
+  color: var(--text-heading);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overscroll-behavior: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.appearance-btn {
+  margin-block-end: 1rem;
+  padding: 0.625rem 1.25rem;
+  background: var(--bg-screen);
+  color: var(--text-muted);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 9999px;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+.appearance-btn:hover {
+  background: #f8fafc;
+}
+
+.appearance-btn:active {
+  transform: scale(0.98);
+}
+
+.dark .appearance-btn {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.dark .appearance-btn:hover {
+  background: #1e2430;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 48;
+}
+
+/* ===== Écran principal ===== */
+.screen {
+  position: relative;
+  inline-size: var(--screen-size);
+  block-size: var(--screen-size);
+  max-inline-size: 100vw;
+  max-block-size: 100vmin;
+  background: var(--bg-screen);
+  border-radius: var(--radius-screen);
+  box-shadow: var(--shadow-screen);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.back-btn {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-start: 1.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  color: var(--text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  touch-action: manipulation;
+}
+
+.back-btn:hover {
+  background: var(--bg-pill);
+}
+
+.back-btn:active {
+  transform: scale(0.9);
+}
+
+.back-btn .material-symbols-outlined {
+  font-size: 1.875rem;
+}
+
+/* ===== Montant (même style que card-instructions-xof) ===== */
+.amount-block {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  padding-block: 2rem 1rem;
+  background: #f1f5f9;
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.dark .amount-block {
+  background: #1e293b;
+}
+
+.amount-label {
+  display: block;
+  font-size: 0.625rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #64748b;
+  margin-block-end: 0.5rem;
+}
+
+.dark .amount-label {
+  color: #94a3b8;
+}
+
+.amount-value {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.375rem;
+}
+
+.amount-number {
+  font-size: 2.75rem;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: #1e293b;
+  line-height: 1;
+}
+
+.dark .amount-number {
+  color: #f1f5f9;
+}
+
+.amount-currency {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.dark .amount-currency {
+  color: #94a3b8;
+}
+
+/* ===== Zone instruction (icône + texte) ===== */
+.instruction-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 2rem;
+  min-block-size: 0;
+}
+
+.icon-rings {
+  position: relative;
+  width: 10rem;
+  height: 10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-end: 2rem;
+}
+
+.icon-rings::before,
+.icon-rings::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--primary-border);
+}
+
+.icon-rings::before {
+  transform: scale(1.1);
+}
+
+.icon-rings::after {
+  border-width: 1px;
+}
+
+.icon-circle {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  background: var(--primary-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.04);
+}
+
+.dark .icon-circle {
+  box-shadow: inset 0 2px 8px rgb(0 0 0 / 0.15);
+}
+
+.icon-circle .material-symbols-outlined {
+  font-size: 3.75rem;
+  color: var(--primary);
+}
+
+.instruction-text {
+  text-align: center;
+  margin-block-end: 1rem;
+}
+
+.instruction-text p {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-heading);
+}
+
+.card-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  background: var(--bg-pill);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 9999px;
+}
+
+.dark .card-pill {
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.card-pill span {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
